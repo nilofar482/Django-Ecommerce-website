@@ -1,0 +1,21 @@
+{% extends 'home.html' %}
+
+{% block title %}
+
+profile
+
+{% endblock title %}
+
+{% block content %}
+
+<form action="" method="post" class="pro_f">
+    {% csrf_token %}
+    <label for="">Address</label>
+    <textarea name="address" id=""></textarea><br>
+
+    <label for="">Birth-Date</label>
+    <input type="date" name="birth" id=""><br>
+
+    <button type="submit">Save profile</button>
+</form>
+{% endblock content %}

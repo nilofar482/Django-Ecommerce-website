@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/web.css' %}">
+    <link rel="stylesheet" href="{% static 'css/search.css' %}">
+</head>
+<body>
+        <nav>
+        <div class="nav1">
+            <div class="logo"><img src="{% static 'images/logo1.png' %}" alt=""></div>
+
+             <div class="Searches">
+                <form action="{% url 'search' %}" method="get">
+                <div class="main_searches"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+</svg><input type="text" name="search" placeholder="Search here" class="serachinp"></div>
+                </form>
+            </div>
+
+            <div class="left">
+                <div class="logins">
+                    <a href="{% url 'sign' %}">Log in</a>   
+                </div>
+                <div class="cart">
+                    {% if product_count > 0 %}
+                    <div class="cart_not">
+                            {{product_count}}
+                    </div>
+                    {% endif %}
+                    <a href="{% url 'cart' %}"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-bag" viewBox="0 0 16 16">
+  <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/>
+</svg></a></div>
+            </div>
+        </div>
+        <div class="navsecound">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="#loved1">Shop</a></li>
+                <li><a href="#footer">Blog</a></li>
+                <li><a href="#main3">Pages</a>
+                    <select name="" id="">
+                        <option value=""><a href="">Select</a></option>
+                        <option value=""><a href="">Category</a></option>
+                        <option value=""><a href="">New arrivals</a></option>
+                    </select>
+                
+                </li>
+                <li><a href="#footer">Contact</a></li>
+            </ul>
+            <div class="">
+                    <a href="{% url 'profile' %}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+  <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+</svg></a>   
+            </div>
+            <div class="filter">
+                <button onclick="filter()"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-funnel" viewBox="0 0 16 16">
+  <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2z"/>
+</svg></button>
+            </div>
+        </div>
+<div class="threeline"><button onclick="navpop()"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+</svg></button></div>
+
+    </nav>
+
+{% if search_inp %}
+<div class="main_res">
+    {% if result %}
+       {% for i in result %}
+           <div class="result">
+                <img src="{{ i.image.url }}" width="100" class="result_img">
+                <p>{{ i.brandname }}</p>
+            </div>
+        {% endfor %}    
+    {% else %}
+        <p>No results found.</p>
+        
+    {% endif %}    
+</div>
+
+{% else %}    
+
+
+<div>
+    <p class="pp">TRENDING SEARCHES</p>
+    <div class="trending">
+        <div class="trd">
+            {% for i in trending %}
+            <a href="{% url 'home' %}"><div class="sub_trend">
+                <img src="{{i.image.url}}" alt="" class="image_trend">
+                <p>{{i.brandname}}</p>
+            </div></a>
+
+            {% endfor %}
+        </div>
+    </div>
+    <div class="ppp">
+        <div><p>Discover more</p></div>
+        <div class="svg"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/>
+        </svg></div>
+    </div>
+        <button>Travel</button>
+        <button>Casual</button>
+        <button>Mini bags</button>
+        <button>Tote bags</button>
+        <div class="but">
+            <button>Shoulder</button>
+        </div>
+
+
+
+</div>
+{% endif %}
+<script src="{% static 'js/web.js/' %}"></script>
+</body>
+</html>

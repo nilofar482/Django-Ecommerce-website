@@ -1,0 +1,421 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}home{% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'css/web.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="nav1">
+            <div class="logo"><img src="{% static 'images/logo1.png' %}" alt=""></div>
+
+            <div class="Search">
+                <div class="main_search"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+</svg><a href="{% url 'search' %}"><input type="text" placeholder="Search here" class="serachinp"></a></div>
+            </div>
+
+            <div class="left">
+                <div class="logins">
+                    <a href="{% url 'sign' %}">Log in</a>   
+                </div>
+                <div class="cart">
+                    {% if product_count > 0 %}
+                    <div class="cart_not">
+                            {{product_count}}
+                    </div>
+                    {% endif %}
+                    <a href="{% url 'cart' %}"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-bag" viewBox="0 0 16 16">
+  <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/>
+</svg></a></div>
+            </div>
+        </div>
+        <div class="navsecound">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="#loved1">Shop</a></li>
+                <li><a href="#footer">Blog</a></li>
+                <li><a href="#main3">Pages</a>
+                    <select name="" id="">
+                        <option value=""><a href="">Select</a></option>
+                        <option value=""><a href="">Category</a></option>
+                        <option value=""><a href="">New arrivals</a></option>
+                    </select>
+                
+                </li>
+                <li><a href="#footer">Contact</a></li>
+            </ul>
+            <div class="">
+                    <a href="{% url 'profile' %}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+  <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+</svg></a>   
+                </div>
+            <div class="filter">
+                <button onclick="filter()"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-funnel" viewBox="0 0 16 16">
+  <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2z"/>
+</svg></button>
+            </div>
+        </div>
+<div class="threeline"><button onclick="navpop()"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+</svg></button></div>
+
+    </nav>
+
+{% block content %}
+
+
+{% if category_result or category_price %}
+<div class="loved1">
+    {% for i in filter_products %}
+            <div class="lovedsub">
+                
+                <div class="imglove"><img src="{{i.image.url}}" alt="" class="imglovesub"></div>
+                <div class="colourchange">
+
+                </div>
+                <div class="brand">{{i.brandname}}</div>
+                <div class="price"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+</svg>{{i.price}}</div>
+                <div class="cart">
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <input type="" name="imagepopup" value="{{ i.image.name }}">
+                        <input type="" name="brandpop" value="{{ i.brandname }}">
+                        <input type="" name="pricepop" value="{{ i.price }}">
+                        <button type="submit">Add to cart</button>
+                    </form>   
+                </div>
+                
+            </div>
+    {% endfor %}
+</div>
+
+
+{% elif check_price or check_cat %}
+<div class="loved1">
+    {% for i in filter_products2 %}
+            <div class="lovedsub">
+                
+                <div class="imglove"><img src="{{i.image.url}}" alt="" class="imglovesub"></div>
+                <div class="colourchange">
+
+                </div>
+                <div class="brand">{{i.brandname}}</div>
+                <div class="price"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+</svg>{{i.price}}</div>
+                <div class="cart">
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <input type="" name="imagepopup" value="{{ i.image.name }}">
+                        <input type="" name="brandpop" value="{{ i.brandname }}">
+                        <input type="" name="pricepop" value="{{ i.price }}">
+                        <button type="submit">Add to cart</button>
+                    </form>   
+                </div>
+                
+            </div>
+    {% endfor %}
+</div>
+
+
+
+{% else %}
+
+<div class="mainbody">
+
+    <div class="main1">
+        <div class="mainimg"><img src="{% static 'images/home1.png' %}" alt="" class="image1"></div>
+        <div class="heading">MAKE YOUR STYLE WITH LOGO...</div>
+        <div class="shop"><Button>Shop All</Button></div>
+    </div>
+
+
+    <div class="main2">We design bags that echo the modern woman's spirit— chic, versatile, trendy, and multi-functional.</div>
+
+
+
+    <div class="text" id="ab">
+  <div class="text1">
+    <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-journal-check" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M10.854 6.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 8.793l2.646-2.647a.5.5 0 0 1 .708 0"/>
+  <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2"/>
+  <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z"/>
+</svg></div>
+<div class="headp">Book an appoinment</div>
+<div><p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eos corporis aliquam autem accusantium in, voluptatum sed.</p></div>
+  </div>
+
+<div class="text1">
+    <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-bag" viewBox="0 0 16 16">
+  <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/>
+</svg></div>
+<div class="headp">Pick Up in Store</div>
+<div><p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eos corporis aliquam autem accusantium in, voluptatum sed.</p></div>
+  </div>
+
+<div class="text1">
+    <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-box2-heart" viewBox="0 0 16 16">
+  <path d="M8 7.982C9.664 6.309 13.825 9.236 8 13 2.175 9.236 6.336 6.31 8 7.982"/>
+  <path d="M3.75 0a1 1 0 0 0-.8.4L.1 4.2a.5.5 0 0 0-.1.3V15a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4.5a.5.5 0 0 0-.1-.3L13.05.4a1 1 0 0 0-.8-.4zm0 1H7.5v3h-6zM8.5 4V1h3.75l2.25 3zM15 5v10H1V5z"/>
+</svg></div>
+<div class="headp">Special Packaging</div>
+<div><p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eos corporis aliquam autem accusantium in, voluptatum sed.</p></div>
+</div>
+
+<div class="text1">
+    <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-arrow-counterclockwise" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2z"/>
+  <path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466"/>
+</svg></div>
+<div class="headp">Free Global Returns</div>
+<div><p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eos corporis aliquam autem accusantium in, voluptatum sed.</p></div>
+  </div>
+
+</div>
+
+
+
+    <div class="main3" id="main3">
+        <p class="pp">MADE FOR EVERY MOMENT</p>
+        <div class="categorymain">
+            <div class="catsub"><a href="">
+                <div><img src="{% static 'images/cat1.jpg' %}" alt="" class="catimg"></div>
+                <div><p>Travel</p></div>
+            </a></div>
+            <div class="catsub"><a href="">
+                <div><img src="{% static 'images/cat5.avif' %}" alt="" class="catimg"></div>
+                <div><p>Casual</p></div>
+            </a></div>
+            <div class="catsub"><a href="">
+                <div><img src="{% static 'images/cat6.webp' %}" alt="" class="catimg"></div>
+                <div><p>Office</p></div>
+            </a></div>
+            <div class="catsub"><a href="">
+                <div><img src="{% static 'images/mini.png' %}" alt="" class="catimg"></div>
+                <div><p>Mini Bags</p></div>
+            </a></div>
+        </div>
+    </div>
+
+    <div class="main4">
+        <p>MOST-LOVED STYLES</p>
+        <div class="catbutton">
+            
+            <button onclick="fun1()" id="but1">TOTE</button>
+            <button onclick="fun2()" id="but2">SHOULDER</button>
+            <button onclick="fun3()" id="but3">MINI AND MICRO</button>
+        </div>
+        
+
+        <div class="loved1" id="loved1">
+            {% for i in tote %}
+            <div class="lovedsub">
+                
+                <div class="imglove"><img src="{{i.image.url}}" alt="" class="imglovesub"></div>
+                <div class="colourchange">
+
+                </div>
+                <div class="brand">{{i.brandname}}</div>
+                <div class="price"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+</svg>{{i.price}}</div>
+                <div class="cart">
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <input type="" name="imagepopup" value="{{ i.image.name }}">
+                        <input type="" name="brandpop" value="{{ i.brandname }}">
+                        <input type="" name="pricepop" value="{{ i.price }}">
+                        <button type="submit">Add to cart</button>
+                    </form>   
+                </div>
+                
+            </div>
+            {% endfor %}
+        </div>
+        
+
+        <div class="loved2" id="loved2">
+            {% for i in shoulder %}
+            <div class="lovedsub">
+                
+                <div class="imglove"><img src="{{i.image.url}}" alt="" class="imglovesub"></div>
+                <div class="colourchange">
+
+                </div>
+                <div class="brand">{{i.brandname}}</div>
+                <div class="price"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+</svg>{{i.price}}</div>
+                <div class="cart">
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <input type="" name="imagepopup" value="{{ i.image.name }}">
+                        <input type="" name="brandpop" value="{{ i.brandname }}">
+                        <input type="" name="pricepop" value="{{ i.price }}">
+                        <button type="submit">Add to cart</button>
+                       
+                    </form>   
+                </div>                
+                
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="loved3" id="loved3">
+            {% for i in mini %}
+            <div class="lovedsub">
+                
+                <div class="imglove"><img src="{{i.image.url}}" alt="" class="imglovesub"></div>
+                <div class="colourchange">
+
+                </div>
+                <div class="brand">{{i.brandname}}</div>
+                <div class="price"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+</svg>{{i.price}}</div>
+                <div class="cart">
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <input type="" name="imagepopup" value="{{ i.image.name }}">
+                        <input type="" name="brandpop" value="{{ i.brandname }}">
+                        <input type="" name="pricepop" value="{{ i.price }}">
+                        <button type="submit">Add to cart</button>
+                       
+                    </form>   
+                </div>
+                
+            </div>
+            {% endfor %}
+        </div>
+        
+</div>
+
+
+<div class="main5">
+    <p class="main5p">TRENDING NOW</p>
+    <div class="categorymain">
+        <div class="catsub2"><a href="">
+            <div><img src="{% static 'images/denim1.png' %}" alt="" class="catimg2"></div>
+            <div><p>Denim collections</p></div>
+            </a></div>
+        <div class="catsub2"><a href="">
+            <div><img src="{% static 'images/clut.png' %}" alt="" class="catimg2"></div>
+            <div><p>Clutch</p></div>
+            </a></div>    
+        <div class="catsub2"><a href="">
+            <div><img src="{% static 'images/hobo.png' %}" alt="" class="catimg2"></div>
+            <div><p>hobbo bags</p></div>
+            </a></div> 
+        <div class="catsub2"><a href="">
+            <div><img src="{% static 'images/walll.png' %}" alt="" class="catimg2"></div>
+            <div><p>Wallets</p></div>
+            </a></div>            
+    </div>
+
+</div>
+
+<div class="main6">
+    <div class="colourbackgound">
+        
+        <div class="premium1">
+            <div><img src="{% static 'images/pre.png' %}" alt="" class="preimg1"></div>
+        </div>
+        <div class="premium1">
+            <div><img src="{% static 'images/pre2.png' %}" alt="" class="preimg2"></div>
+        </div>
+
+    </div>
+    
+</div>
+
+<div class="main7" id="latest">
+    <p class="main5p">LATEST COLLECTIONS</p>
+    <div class="loved1" id="loved1">
+        {% for i in latest %}
+        <div class="lovedsub">
+            <div class="imglove"><img src="{{i.image.url}}" alt="" class="imglovesub"></div>
+            <div class="colourchange">
+
+            </div>
+            <div class="brand">{{i.brandname}}</div>
+            <div class="price"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+</svg>{{i.price}}</div>
+                <div class="cart">
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <input type="" name="imagepopup" value="{{ i.image.name }}">
+                        <input type="" name="brandpop" value="{{ i.brandname }}">
+                        <input type="" name="pricepop" value="{{ i.price }}">
+                        <button type="submit">Add to cart</button>
+                       
+                    </form>   
+                </div>               
+        </div>
+            {% endfor %}
+    </div>
+
+</div>
+
+
+
+<div class="footer" id="footer">
+<div class="foo">
+  <div class="LOGO">LOGO</div>
+  <p>E-mail :LOGo@gmail.com</p>
+  <p>Hours: Mon - Fri // 7am - 4pm (UTC-7)</p>
+  <p>Address:1200 Getty Center Drive, Los Angeles,</p>
+  <p>CA 90049, USA</p>
+</div>
+<div class="foo">
+  <p class="info">Information</p>
+  <p>my Account</p>
+  <p>LOgin</p>
+  <P>My cart</P>
+  <p>Wishlist</p>
+  <p>Check out</p>
+</div>
+<div class="foo">
+  <p class="info">Services</p>
+  <p>About us</p>
+  <p>careers</p>
+  <P>Delivery information</P>
+  <p>privacy and policy</p>
+  <p>Terms and conditions</p>
+</div>
+<div class="foo">
+  <p class="info">Subscribe</p>
+  <p>Claim your exclusive discount code when you subscribe to our emails…</p>
+  <input type="email" placeholder="E-mail"><br>
+  <button type="button" class="footer-btn">SUBSCRIBE</button>
+
+
+</div>
+</div>
+</div>
+
+{% endif %}
+
+
+{% if messages %}
+  <div id="popup" class="msgpopup">
+    {% for i in messages %}
+      {{ i }}
+    {% endfor %}
+    <a href="{% url 'cart' %}" class="msg_a">Go to cart</a>
+    <a href="" onclick="close()"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">              
+        <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/>
+        </svg></a>
+  </div>
+{% endif %}
+
+{% endblock content %}
+<script src="{% static 'js/web.js/' %}"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends 'home.html' %}
+
+{% block title %}
+
+profile
+
+{% endblock title %}
+
+{% block content %}
+<div class="profile_main">
+
+<div class="pro_form">
+    <p><b>username:  </b>{{request.user.username}}</p>
+
+<p><b>Address:     </b>{{user_profile.address}}</p>
+<p><b>Birth Date:  </b>{{user_profile.birth}}</p>     
+
+    <button><a href="{% url 'profile_form' %}" class="pro">customize</a></button>
+    <div class="logout"><a href="{% url 'logout' %}"><button>Logout</button></a></div>
+</div>
+
+<div class="order_line"></div>
+
+<div class="my_orders">
+    <h3>Order History</h3>
+    {% for i in my_order %}
+    <div class="orders">
+        <div><img src="{{ i.image.image.url }}" alt=""></div>
+        <div>
+            <p>{{i.product_name}}</p>
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+</svg>{{i.price}}</p>
+        </div>
+    </div>    
+    <p class="cancel_order"><a href="{% url 'cancel' i.id %}">Cancel order</a></p>
+    {% endfor %}
+    
+</div>
+
+<div class="order_line"></div>
+</div>
+{% endblock content %}

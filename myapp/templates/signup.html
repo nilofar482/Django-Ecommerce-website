@@ -1,0 +1,20 @@
+{% extends 'home.html' %}
+
+{% block title %}
+
+sighnup
+
+{% endblock title %}
+
+{% block content %}
+
+<form action="" method="post" class="sighnup">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">Sign up</button>
+    <p class="sign_p">Already have an account ?</p>
+    <a href="{% url 'login' %}" class="sign_a">click here to Login</a>
+</form>
+
+
+{% endblock content %}

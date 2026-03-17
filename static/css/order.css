@@ -1,0 +1,38 @@
+.order_page{
+    width: 100%;
+    height: 728px;
+    background-color: #2ca876;
+    margin-top: -30px;
+}
+.order_page h1{
+    text-align: center;
+    padding-top: 130px;
+    font-size: 46px;
+    color: white;
+}
+.order_page p{
+    text-align: center;
+    width: 448px;
+    margin: auto;
+    font-size: 32px;
+    letter-spacing: 1px;
+    line-height: 53px;
+}
+.order_svg{
+    text-align: center;
+    color: white;
+}
+.order_page button{
+    height: 60px;
+    width: 258px;
+    background-color: #2ca876;
+    border: 1px solid white;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+}
+.order_btn{
+    width: 259px;
+    margin: auto;
+    margin-top: 40px;
+}
